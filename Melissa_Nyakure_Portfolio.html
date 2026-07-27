@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Melissa Awuor Nyakure — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1F27;
+    --ink-2:#132A34;
+    --paper:#F5F3EC;
+    --pulse:#3FD8BE;
+    --pulse-dim:#2A8B7B;
+    --alert:#F2984B;
+    --muted:#89A2AC;
+    --muted-dark:#5F7680;
+    --line:rgba(245,243,236,0.14);
+    --line-strong:rgba(245,243,236,0.28);
+    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+  :focus-visible{outline:2px solid var(--pulse); outline-offset:3px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  .wrap{max-width:920px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(14,31,39,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:920px; margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+    color:var(--paper);
+  }
+  .nav-id{
+    font-family:var(--mono); font-size:13px; letter-spacing:0.06em;
+    color:var(--pulse); display:flex; align-items:center; gap:8px;
+  }
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--pulse); box-shadow:0 0 8px var(--pulse); animation:blink 2.4s ease-in-out infinite;}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:0.35;}}
+  .nav-links{display:flex; gap:22px; font-family:var(--mono); font-size:12px; letter-spacing:0.05em;}
+  .nav-links a{text-decoration:none; color:var(--muted); transition:color .2s;}
+  .nav-links a:hover{color:var(--paper);}
+  @media (max-width:600px){ .nav-links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:radial-gradient(circle at 15% 20%, var(--ink-2), var(--ink) 62%);
+    color:var(--paper);
+    padding:64px 0 56px;
+    position:relative;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .status-bar{
+    font-family:var(--mono); font-size:11px; letter-spacing:0.08em;
+    color:var(--muted); text-transform:uppercase;
+    display:flex; gap:18px; flex-wrap:wrap; margin-bottom:38px;
+  }
+  .status-bar span b{color:var(--pulse); font-weight:500;}
+
+  .pulse-line{width:100%; height:54px; margin-bottom:18px;}
+  .pulse-line path{
+    fill:none; stroke:var(--pulse); stroke-width:2;
+    stroke-dasharray:900; stroke-dashoffset:900;
+    animation:draw 2.6s ease-out forwards, glow 3.4s ease-in-out 2.6s infinite;
+  }
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @keyframes glow{0%,100%{opacity:1;}50%{opacity:0.6;}}
+
+  h1.name{
+    font-family:var(--mono); font-weight:600;
+    font-size:clamp(32px, 6vw, 56px);
+    letter-spacing:-0.01em;
+    color:var(--paper);
+  }
+  .role{
+    font-family:var(--sans); font-size:clamp(16px,2.4vw,20px);
+    color:var(--muted); margin-top:10px; max-width:560px;
+  }
+  .tagline{
+    margin-top:22px; font-size:clamp(18px,2.8vw,24px);
+    max-width:600px; color:var(--paper); font-weight:400;
+    border-left:2px solid var(--pulse); padding-left:16px;
+  }
+  .hero-links{margin-top:34px; display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.05em;
+    padding:10px 18px; border-radius:2px; text-decoration:none;
+    border:1px solid var(--line-strong);
+    color:var(--paper); transition:all .2s;
+  }
+  .btn:hover{border-color:var(--pulse); color:var(--pulse);}
+  .btn.primary{background:var(--pulse); color:var(--ink); border-color:var(--pulse); font-weight:600;}
+  .btn.primary:hover{background:transparent; color:var(--pulse);}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:56px 0;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.1em;
+    color:var(--pulse-dim); text-transform:uppercase; margin-bottom:10px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::after{content:''; flex:1; height:1px; background:var(--line-strong); background:rgba(14,31,39,0.14);}
+  h2{
+    font-family:var(--mono); font-size:clamp(22px,3.4vw,30px);
+    font-weight:600; margin-bottom:22px; color:var(--ink);
+  }
+  p.lede{max-width:640px; color:var(--ink); font-size:16px;}
+  .muted-dark{color:var(--muted-dark);}
+
+  /* ---------- SKILLS ---------- */
+  .skill-groups{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:26px; margin-top:26px;}
+  .skill-group h3{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--muted-dark); margin-bottom:12px;
+  }
+  .tags{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-family:var(--mono); font-size:12.5px;
+    padding:6px 11px; border:1px solid rgba(14,31,39,0.18);
+    border-radius:2px; color:var(--ink);
+    background:#fff;
+  }
+
+  /* ---------- PROJECT / DISPATCH CARD ---------- */
+  .case{
+    background:var(--ink); color:var(--paper);
+    border-radius:4px; padding:32px; margin-top:26px;
+    border:1px solid var(--line);
+  }
+  .case-head{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    flex-wrap:wrap; gap:14px; margin-bottom:18px;
+    font-family:var(--mono); font-size:11px; letter-spacing:0.06em;
+    color:var(--muted); text-transform:uppercase;
+  }
+  .case-head .tag-status{
+    color:var(--pulse); border:1px solid var(--pulse-dim);
+    padding:3px 9px; border-radius:2px;
+  }
+  .case h3{font-family:var(--mono); font-size:22px; color:var(--paper); margin-bottom:6px;}
+  .case .stack{font-family:var(--mono); font-size:12px; color:var(--pulse); margin-bottom:18px;}
+  .case ul{list-style:none; margin-top:14px; display:grid; gap:10px;}
+  .case li{padding-left:18px; position:relative; font-size:14.5px; color:#DDE6E4;}
+  .case li::before{content:'›'; position:absolute; left:0; color:var(--pulse);}
+  .case-footer{margin-top:22px; display:flex; gap:14px; flex-wrap:wrap;}
+  .note{
+    font-family:var(--mono); font-size:11.5px; color:var(--muted);
+    border-top:1px dashed var(--line-strong); margin-top:20px; padding-top:14px;
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-row{
+    display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    padding:16px 0; border-bottom:1px solid rgba(14,31,39,0.12);
+  }
+  .edu-row:last-child{border-bottom:none;}
+  .edu-row .school{font-weight:600;}
+  .edu-row .yr{font-family:var(--mono); font-size:12.5px; color:var(--muted-dark); white-space:nowrap;}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--ink); color:var(--paper);}
+  .contact .eyebrow{color:var(--pulse);}
+  .contact .eyebrow::after{background:var(--line);}
+  .contact h2{color:var(--paper);}
+  .contact-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; margin-top:28px;}
+  .contact-item{
+    border:1px solid var(--line); border-radius:3px; padding:18px;
+  }
+  .contact-item .k{font-family:var(--mono); font-size:11px; letter-spacing:0.08em; color:var(--muted); text-transform:uppercase; margin-bottom:8px;}
+  .contact-item .v{font-size:15px;}
+  .contact-item .v a{text-decoration:none; color:var(--pulse); border-bottom:1px solid var(--pulse-dim);}
+  .contact-item .v.placeholder{color:var(--muted); font-family:var(--mono); font-size:13px;}
+
+  footer{
+    text-align:center; font-family:var(--mono); font-size:11px;
+    color:var(--muted-dark); padding:28px 0; background:var(--paper);
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-id"><span class="dot"></span>M. NYAKURE</div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#project">Project</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="status-bar">
+      <span>STATUS: <b>ONLINE</b></span>
+      <span>LOCATION: <b>Nakuru County, Kenya</b></span>
+      <span>SEEKING: <b>Industrial Attachment, Sept–Dec 2026</b></span>
+    </div>
+
+    <svg class="pulse-line" viewBox="0 0 800 60" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,30 L160,30 L185,8 L205,52 L228,30 L400,30 L425,14 L445,46 L468,30 L800,30" />
+    </svg>
+
+    <h1 class="name">Melissa Awuor Nyakure</h1>
+    <p class="role">Bachelor of Science in Information Technology · Kabarak University · Year 3</p>
+    <p class="tagline">Building software that responds when seconds matter.</p>
+
+    <div class="hero-links">
+      <a class="btn primary" href="mailto:bethmillars65@gmail.com">Email me</a>
+      <a class="btn" href="#project">View EMRA project</a>
+      <a class="btn" href="tel:+254115114169">+254 115 114 169</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">About</div>
+    <h2>Profile</h2>
+    <p class="lede">
+      I'm a third-year BSc IT student at Kabarak University with a foundation in software development,
+      database management, networking, and systems analysis. I'm drawn to problems where software has to
+      work correctly under pressure — which is what pulled me toward cybersecurity and toward building
+      EMRA, an emergency medical response app. I learn fast, work well in small teams, and care about
+      finishing what I start.
+    </p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">Skills</div>
+    <h2>Technical toolkit</h2>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <h3>Languages</h3>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Java</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">C++</span>
+          <span class="tag">HTML</span>
+          <span class="tag">Visual Basic</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Frameworks &amp; Tools</h3>
+        <div class="tags">
+          <span class="tag">Flutter</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">Git &amp; GitHub</span>
+          <span class="tag">Android Studio</span>
+          <span class="tag">VS Code</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Practices</h3>
+        <div class="tags">
+          <span class="tag">SDLC</span>
+          <span class="tag">Systems Analysis &amp; Design</span>
+          <span class="tag">Database Design</span>
+          <span class="tag">API Integration</span>
+          <span class="tag">UI/UX Fundamentals</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="project">
+  <div class="wrap">
+    <div class="eyebrow">Featured Project</div>
+    <h2>Case file</h2>
+    <div class="case">
+      <div class="case-head">
+        <span>PROJECT — EMRA</span>
+        <span class="tag-status">IN DEVELOPMENT · 2026</span>
+      </div>
+      <h3>EMRA — Emergency Medical Response Assistant</h3>
+      <div class="stack">Python · Flutter · MySQL · Google Maps API</div>
+      <p style="color:#C7D2D0; font-size:14.5px; max-width:560px;">
+        A four-member group project building a mobile app that analyses reported symptoms, locates the
+        nearest medical facilities, and helps coordinate ambulance response.
+      </p>
+      <ul>
+        <li>Collaborated in a four-member team on system analysis, requirements gathering, and application design.</li>
+        <li>Contributed to integrating the Google Maps API for locating nearby healthcare facilities.</li>
+        <li>Built core functionality using Python, Flutter, and MySQL.</li>
+        <li>Researched existing emergency response systems to identify gaps EMRA could address.</li>
+        <li>Presented findings and progress across the software development lifecycle.</li>
+      </ul>
+      <div class="case-footer">
+        <a class="btn" href="#contact">Ask about this project →</a>
+      </div>
+      <div class="note">
+        Note: source code link goes here once the EMRA repository is published on GitHub.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="eyebrow">Education</div>
+    <h2>Record</h2>
+    <div class="edu-row">
+      <div>
+        <div class="school">Kabarak University</div>
+        <div class="muted-dark" style="font-size:14px;">BSc, Information Technology — currently Year 3, Semester 2</div>
+      </div>
+      <div class="yr">2024 – Present</div>
+    </div>
+    <div class="edu-row">
+      <div>
+        <div class="school">Limuru Girls' High School</div>
+        <div class="muted-dark" style="font-size:14px;">Kenya Certificate of Secondary Education</div>
+      </div>
+      <div class="yr">2023</div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Contact</div>
+    <h2>Get in touch</h2>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="k">Email</div>
+        <div class="v"><a href="mailto:bethmillars65@gmail.com">bethmillars65@gmail.com</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="k">Phone</div>
+        <div class="v"><a href="tel:+254115114169">+254 115 114 169</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="k">GitHub</div>
+        <div class="v placeholder">— add link once your profile is live</div>
+      </div>
+      <div class="contact-item">
+        <div class="k">LinkedIn</div>
+        <div class="v placeholder">— add link once your profile is live</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>MELISSA AWUOR NYAKURE — PORTFOLIO — UPDATED 2026</footer>
+
+</body>
+</html>
